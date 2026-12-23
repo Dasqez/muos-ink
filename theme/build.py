@@ -30,7 +30,7 @@ def scheme(w,bg):
   dialogue=dict(DIALOGUE_BACKGROUND=bg,DIALOGUE_BORDER=ink,DIALOGUE_TITLE=ink,DIALOGUE_CONTENT=ink,DIALOGUE_OPTION=bg,DIALOGUE_SELECTION=ink,DIALOGUE_SHADOW_ALPHA=0,DIALOGUE_SHADOW_ALPHA_FOCUS=0),
   counter=dict(COUNTER_BACKGROUND=ink,COUNTER_TEXT=bg,COUNTER_BORDER_COLOUR=ink,COUNTER_RADIUS=1,COUNTER_PADDING_TOP=head+6),
   notification=dict(MSG_BACKGROUND=ink,MSG_BORDER=ink,MSG_TEXT=bg,MSG_RADIUS=2),
-  bar=dict(BAR_WIDTH=w-290,BAR_HEIGHT=42,BAR_RADIUS=3,BAR_BACKGROUND_ALPHA=255,BAR_BORDER_ALPHA=255,BAR_PROGRESS_WIDTH=w-358,BAR_PROGRESS_HEIGHT=12,BAR_PROGRESS_RADIUS=1,BAR_PROGRESS_BACKGROUND_ALPHA=255,BAR_PROGRESS_ACTIVE_BACKGROUND_ALPHA=255,BAR_ICON_ALPHA=255,BAR_Y_POS=h-104,BAR_BACKGROUND=bg,BAR_BORDER=ink,BAR_PROGRESS_BACKGROUND='818783' if bg=='9DA7A2' else '929292',BAR_PROGRESS_ACTIVE_BACKGROUND=ink,BAR_ICON=ink),
+  bar=dict(BAR_WIDTH=292 if w==640 else 332,BAR_HEIGHT=44,BAR_RADIUS=2,BAR_BACKGROUND_ALPHA=255,BAR_BORDER_ALPHA=255,BAR_PROGRESS_WIDTH=220 if w==640 else 260,BAR_PROGRESS_HEIGHT=14,BAR_PROGRESS_RADIUS=0,BAR_PROGRESS_BACKGROUND_ALPHA=255,BAR_PROGRESS_ACTIVE_BACKGROUND_ALPHA=255,BAR_ICON_ALPHA=255,BAR_Y_POS=h-foot-56,BAR_BACKGROUND=ink,BAR_BORDER=ink,BAR_PROGRESS_BACKGROUND='414845' if bg=='9DA7A2' else '555555',BAR_PROGRESS_ACTIVE_BACKGROUND=bg,BAR_ICON=bg),
   keyboard=dict(OSK_BACKGROUND=bg,OSK_BORDER=ink,OSK_TEXT=ink,OSK_TEXT_FOCUS=bg,OSK_ITEM_BACKGROUND_ALPHA=0,OSK_ITEM_BACKGROUND_FOCUS=ink,OSK_ITEM_BACKGROUND_FOCUS_ALPHA=255,OSK_ITEM_SHADOW_ALPHA=0,OSK_ITEM_SHADOW_ALPHA_FOCUS=0),
   roll=dict(ROLL_TEXT=ink,ROLL_BACKGROUND=bg,ROLL_SELECT_TEXT=bg,ROLL_SELECT_BACKGROUND=ink,ROLL_SELECT_BACKGROUND_ALPHA=255,ROLL_BORDER_COLOUR=ink),
   charging=dict(CHARGER_BACKGROUND=bg,CHARGER_TEXT=ink),
@@ -52,6 +52,7 @@ def layout(w,mode='native'):
   sections['image1']=dict(FOLDER='InkV3_'+str(w),ALIGN=1)
   for n,(folder,(x,y,a,k)) in enumerate(zip(['box','preview'],[cover,shot]),2):
    sections['image'+str(n)]=dict(FOLDER=folder,ALIGN=9,MAX_WIDTH=a,MAX_HEIGHT=k,PAD_LEFT=2*x-w,PAD_TOP=max(0,2*y-b),PAD_BOTTOM=max(0,b-2*y))
+  sections["image4"]=dict(FOLDER="InkFrame_"+str(w),ALIGN=1)
  return ini(sections)
 def wallpaper(w,bg,name):
  h,head,foot,b,*_=geometry(w)
@@ -152,9 +153,14 @@ def build():
    root=DEST/'themes'/name
    save(root/'name.txt',name)
    save(root/'version.txt','2612')
-   save(root/'credits.txt',name+' 3.0.0\nIBM Plex Mono\n'+(ROOT/'OFL.txt').read_text(encoding='utf8'))
+   save(root/'credits.txt',name+' 3.1.1\nIBM Plex Mono\n'+(ROOT/'OFL.txt').read_text(encoding='utf8'))
    save(root/'font/default.ttf',Path(FONT).read_bytes())
    for k,code in keys():
+    # Volume and brightness have no SVG size hint in muOS. Ship fixed-size PNGs only.
+    if k.startswith('bar/'):
+     (root/'glyph'/(k+'.svg')).unlink(missing_ok=True)
+     save(root/'glyph'/(k+'.png'),raster(code,(24,24)))
+     continue
     save(root/'glyph'/(k+'.svg'),code)
     save(root/'glyph'/(k+'.png'),raster(code,(24,24) if k.startswith('header') else (20,20)))
    default,split=scheme(w,bg)
@@ -167,7 +173,7 @@ def build():
    save(img/'wall/default.png',wall)
    menus(root,res,w,name,wall)
    save(img/'wall/muxcollect.png',wall)
-   wall.alpha_composite(frames(w),(0,head+2))
+   # Artwork headings belong to the selected game, never the empty view.
    for mod in MODS:save(img/'wall'/(mod+'.png'),wall)
    save(img/'screensaver.png',sprite(name))
    boot=splash(w,bg,'POWER ON')

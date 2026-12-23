@@ -15,7 +15,10 @@ def verify():
     for w in [640,720]:
      for k,n in names.items():
       data=assets.read(f'catalogue/{n}/InkV3_{w}/default.png')
-      assert Image.open(BytesIO(data)).size==(w//2,geometry(w)[4])
+      tile_img=Image.open(BytesIO(data))
+      assert tile_img.size==(w,geometry(w)[3])
+      region=(w//2,0,w,geometry(w)[3])
+      assert tile_img.crop(region).tobytes()==frames(w).crop(region).tobytes()
       for alias in {n,k,*aliases.get(k,[])}:
        assert Image.open(BytesIO(assets.read(paths[f'catalogue/Folder/InkV3_{w}/{alias}.png'.casefold()]))).size==(w,geometry(w)[3])
    files=z.namelist()
@@ -27,6 +30,7 @@ def verify():
     assert res+'/image/screensaver.png' in files
     assert z.read(res+'/image/wall/muxcollect.png')==z.read(res+'/image/wall/default.png')
     for mod in MODS+['default']:
+     assert z.read(res+'/image/wall/'+mod+'.png')==z.read(res+'/image/wall/default.png')
      assert res+'/scheme/'+mod+'.ini' in files
      assert Image.open(BytesIO(z.read(res+'/image/wall/'+mod+'.png'))).size==tuple(map(int,res.split('x')))
    print(name,len(files),'entries')

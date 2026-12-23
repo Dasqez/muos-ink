@@ -146,7 +146,7 @@ func scan() (library, error) {
 					return nil
 				}
 				ext := strings.ToLower(p.Ext(file))
-				if ext == "" || (!strings.Contains(" .gb .gbc .gba .nes .fds .sfc .smc .z64 .v64 .n64 .nds .iso .cso .chd .pbp .cue .m3u .md .gen .smd .gdi .cdi .zip .7z .neo .p8 .sh .unf .unif .dsi .32x ", " "+ext+" ") && !strings.HasSuffix(strings.ToLower(file), ".p8.png")) {
+				if ext == "" || (!strings.Contains(" .gb .gbc .gba .nes .fds .sfc .smc .z64 .v64 .n64 .nds .iso .cso .chd .pbp .cue .m3u .md .gen .smd .gdi .cdi .zip .7z .neo .p8 .sh .unf .unif .dsi .32x .sms .gg .ngp .ngc .a26 .a78 .pce .ws .wsc ", " "+ext+" ") && !strings.HasSuffix(strings.ToLower(file), ".p8.png")) {
 					return nil
 				}
 				i, err := de.Info()

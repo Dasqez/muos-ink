@@ -1,4 +1,4 @@
-# Ink Tools 4.2.0
+# Ink Tools 4.8.1
 
 **Ink Index** runs in the background. It reads SD2, updates the system posters on SD1 and queues missing images. **Ink Monitor** is the handheld interface for progress, retries and diagnostics. **Scrappy** supplies the LÖVE runtime, Skyscraper engine and image template. Install it separately for the monitor and downloads.
 
@@ -62,4 +62,4 @@ Under `SD1:/MUOS/application/Ink Index/`, inspect `status.txt`, `errors.tsv` and
 
 ## Remove Ink Tools
 
-Shut down. Back up the two app folders, including the saved transition value. Remove only the three Ink hook scripts and the Ink Index and Ink Monitor folders from SD1. Boot and restore the previous box art transition in muOS settings. Leave Scrappy and downloaded images in place if you still use them. Restore your backed-up catalogue if you also remove the themes.
+Shut down. Back up all five Ink app folders and MUOS/InkData, including the saved transition value. Remove only the three Ink hook scripts and the Ink Index, Monitor, Library, Downloads and Updater folders from SD1. Boot and restore the previous box art transition in muOS settings. Leave Scrappy and downloaded images in place if you still use them. Restore your backed-up catalogue if you also remove the themes.

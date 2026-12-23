@@ -2,7 +2,7 @@
 
 **Sage Ink** and **Monochrome Paper** give your handheld a printed, pocket-manual look. Browse systems by their hardware drawings, then open a game list with room for both the cover and a gameplay screenshot.
 
-[Download v4.2.0](https://github.com/Dasqez/muos-ink/releases/tag/v4.2.0) · [MIT License](LICENSE) · [Install the themes](docs/install.md) · [Set up automatic artwork](docs/automation.md) · [Build from source](docs/build.md)
+[Download v4.8.1](https://github.com/Dasqez/muos-ink/releases/tag/v4.8.1) · [MIT License](LICENSE) · [Install the themes](docs/install.md) · [Set up automatic artwork](docs/automation.md) · [Build from source](docs/build.md)
 
 | Sage Ink · Main menu | Monochrome Paper · Configuration |
 |:---:|:---:|
@@ -14,7 +14,7 @@
 |---|---|
 | New menus, icons, startup screen and screensaver | [Sage Ink](downloads/Sage%20Ink.muxthm) or [Monochrome Paper](downloads/Monochrome%20Paper.muxthm). Each includes both resolutions. |
 | Illustrated system folders and split game view | Add **one** catalogue below. Both themes share it. |
-| SD2 file counts and the next system in Explore | Add [Ink Tools 4.2.0](downloads/Ink-Tools-4.2.0.zip). Run Ink Index. |
+| SD2 file counts and the next system in Explore | Add [Ink Tools 4.8.1](downloads/Ink-Tools-4.8.1.zip). Run Ink Index. |
 | Automatic covers, screenshots and a progress display | Add [Scrappy 8.0.8](https://github.com/saitamasahil/scrappy/releases/tag/v8.0.8) on SD1 and follow the [automation guide](docs/automation.md). Startup hooks are optional. |
 
 **Target firmware** · muOS 2612. Check your screen size before replacing catalogue files. Other builds and aspect ratios are unverified.
@@ -37,11 +37,15 @@
 - Inside a system, a compact header leaves space for 11 or 16 game rows. Covers and screenshots use separate frames. Color artwork stays in color.
 - Collections uses the full width, including the empty state. The DVD screensaver uses the handheld from the boot screen.
 
-The four theme images above are design previews. *Lighthouse Run* is an illustrative example. Actual status icons, captions and controls depend on muOS and the available media. Empty artwork slots stay blank.
+The four theme images above are design previews. *Lighthouse Run* is an illustrative example. Actual status icons, captions and controls depend on muOS and the available media. Ink Index adds illustrated placeholders for missing artwork.
 
 **16 illustrated systems** · Game Boy, Game Boy Color, Game Boy Advance, NES, SNES, Nintendo 64, Nintendo DS, PlayStation, PSP, Mega Drive / Genesis, Mega-CD / Sega CD, Dreamcast, Arcade / MAME, Neo Geo, PICO-8 and Ports.
 
-## Optional bonus · Ink Index and Ink Monitor
+## Ink Tools 4.8.1
+
+[Library, Downloads and Updater](docs/library.md) share a background worker. Library searches catalogues, Downloads manages the queue on SD2 and Updater checks Ink and Scrappy releases. The default sources include the uCity demo and RGSX metadata. Review MUOS/InkData/sources.txt before going online. Only download games you have permission to use.
+
+### Ink Index and Ink Monitor
 
 Copy a game to a recognized folder on SD2. Once Ink Index is running, it checks the library roughly every 30 seconds. With Wi-Fi and Scrappy available, it can fetch missing images. Ink Monitor shows the current title, coverage by platform and failures you can retry.
 

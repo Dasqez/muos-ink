@@ -37,8 +37,8 @@ titles['MCD']='SEGA MEGA-CD'
 aliases['MCD']=['Sega Mega-CD','Sega Mega CD','Mega CD','Mega-CD','Sega CD','SegaCD','MegaCD','MDCD','Sega Mega-CD - Sega CD','Sega - Mega-CD - Sega CD','Mega CD - Sega CD','Sega MegaCD','Sega-CD']
 def geometry(w):
  # Screen, header, footer, panel, list region, box media, screenshot media
- if w==640:return 480,60,36,380,56,11,(480,94,180,132),(480,272,182,114)
- return 720,72,48,596,74,16,(540,144,238,218),(540,441,258,181)
+ if w==640:return 480,60,36,380,56,11,(480,97,206,132),(480,284,184,138)
+ return 720,72,48,596,74,16,(540,152,282,236),(540,442,304,228)
 I=INK
 def wrap(s,x=0,y=0,a=0):
  return f'<g transform="translate({x} {y}) rotate({a})">{s}</g>'
@@ -105,7 +105,7 @@ def rendering(k,size,theme):
  return Image.open(BytesIO(resvg_py.svg_to_bytes(svg_string=raw,zoom=4,font_files=[FONT]))).convert('RGBA').resize((size,round(size*.6)),Image.Resampling.LANCZOS)
 def tile(w,sys,count=None,theme='Sage Ink'):
  h,head,foot,b,top,rows,cover,shot=geometry(w)
- im=Image.new('RGBA',(w//2,top))
+ im=frames(w)
  paste(im,rendering(sys,68 if w==640 else 88,theme),w//14,top//2,True)
  text(im,w*0.306,top//2,titles[sys],18 if w==640 else 20,w//2-w//7-18)
  ImageDraw.Draw(im).line((12,top-2,w//2-12,top-2),INK,2)
@@ -121,15 +121,25 @@ def frames(w):
    edge=x+sign*(w//4-14)
    d.line([(edge,yy+22),(edge,yy+4),(edge-sign*4,yy),(x+sign*(len(label)*4+10),yy)],INK,2)
   text(im,x,yy,label,13)
-  for m in ([6] if label=='BOX ART' else [4,13]):
-   l,t,r,u=x-a//2-m,y-k//2-m,x+a//2+m,y+k//2+m
-   d.rounded_rectangle((l+2,t+3,r+2,u+3),m//2+2,outline='#0000002e',width=3)
-   d.rounded_rectangle((l,t,r,u),m//2+2,outline=INK,width=2)
  return im
+def placeholder(preview):
+ im=Image.new('RGBA',(120,94))
+ shape=(rect(4,8,64,44,6)+rect(10,14,52,30,3)+path('M26 53V58H46V53M20 59H52M31 22L42 29L31 36Z') if preview else
+        path('M14 6H53L59 12V64H13V6ZM19 7V20H52V7M24 7V15M29 7V15M34 7V15M39 7V15M44 7V15M49 7V15M31 54H41L36 59Z')+rect(19,26,34,22))
+ im.alpha_composite(raster(svg(shape,72,72,2),(72,72)),(24,0))
+ text(im,60,81,'NO PREVIEW' if preview else 'NO BOX ART',13)
+ return im
+def bezel(out,x,y,a,k,preview):
+ d=ImageDraw.Draw(out)
+ for m in ([5,12] if preview else [5]):
+  l,t=x-a//2-m,y-k//2-m
+  r,u=l+a+2*m-1,t+k+2*m-1
+  d.rounded_rectangle((l+2,t+3,r+2,u+3),m,outline='#0000002e',width=2)
+  d.rounded_rectangle((l,t,r,u),m,outline=INK,width=2)
 def keys():
  for i in range(4):
-  wave=['M16 9l6 6m-6 0l6-6','M15 9q3 3 0 6','M15 9q3 3 0 6M18 6q6 6 0 12','M14 10q2 2 0 4M17 7q5 5 0 10M20 4q6 8 0 16'][i]
-  yield 'bar/volume_'+str(i),svg(path('M2 9h4l6-5v16l-6-5H2Z'+wave),24,24,1.8)
+  wave=['M16 9l6 6m-6 0l6-6','M15 9q3 3 0 6','M15 9q3 3 0 6M18 6q6 6 0 12','M14 10q2 2 0 4M16.5 7q5 5 0 10M19 4q6 8 0 16'][i]
+  yield 'bar/volume_'+str(i),svg(path('M2 9H6L12 4V20L6 15H2Z'+wave),24,24,1.5)
   yield 'bar/bright_'+str(i),svg(circle(12,12,3+i*.6)+path('M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2'),24,24,1.8)
  for k,d in {'inkindex':'M3 3h16l2 2v16H3ZM7 3v6h10V3M7 14h10v7M10 17h4','inkmonitor':'M2 4H22V18H2ZM5 11h3l2-5 4 10 2-5h3M12 18v3M7 21h10','devicelink':'M2 3h9v16H2ZM5 15h3M14 6h8v15h-8ZM16 17h4M5 9h14l-3-3M5 9l3 3'}.items():
   yield 'muxapp/'+k,svg(path(d),24,24,1.5)
@@ -155,14 +165,21 @@ def logo():
 def panel(w,sys,box=None,preview=None,title='',meta='',count=None,theme='Sage Ink'):
  h,head,foot,b,top,rows,cover,shot=geometry(w)
  out=Image.new('RGBA',(w,b));out.alpha_composite(tile(w,sys,count,theme))
- for pic,(x,y,a,k) in [(box,cover),(preview,shot)]:
+ for j,(pic,(x,y,a,k)) in enumerate([(box,cover),(preview,shot)]):
   if pic:
    with Image.open(pic) as raw:
-    media=ImageOps.contain(raw.convert('RGBA'),(a,k),Image.Resampling.LANCZOS)
+    media=raw.convert('RGBA')
+    if not j:
+     alpha=media.getchannel('A')
+     bounds=alpha.point(lambda v: 255 if v>=230 else 0).getbbox() or alpha.getbbox()
+     if bounds:media=media.crop(bounds)
+    media=ImageOps.contain(media,(a,k),Image.Resampling.LANCZOS)
+   if not j:a,k=media.size
    paste(out,media,x,y)
-  else:text(out,x,y,'NO IMAGE',12)
- for name,y,size in [(title,b-24,14),(meta,b-8,11)]:
-  text(out,w*3//4,y,name,size,w//2-28)
+  else:
+   if not j:a=k=k
+   paste(out,placeholder(j),x,y)
+  bezel(out,x,y,a,k,j)
  return out
 
 

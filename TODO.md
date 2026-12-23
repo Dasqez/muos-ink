@@ -1,0 +1,14 @@
+- [ ] Check empty and populated History on hardware with themes 3.1.1
+- [ ] Confirm 4.8.1 frame alignment, two consecutive missing covers and refresh after Scrappy on hardware
+- [ ] Verify Vault socket, unlock after reboot and live account access on the handheld
+- [x] Test translucent shadow bounds and empty History layouts on desktop
+- [x] Fix browser POST origin for QR pairing
+- [x] Add Ink Vault, session expiry, unlock and local sign-out
+- [x] Ink Library 4.4 public catalogue and offline cache
+- [x] Ink Tools 4.5 RAR extraction, Nintendo 64, Monitor and Index
+- [x] Add SD2 rename fallback and HTTP 401 handling
+- [x] Add Archive.org pairing, session diagnostics and locked queue recovery
+- [ ] Verify on the handheld with both cards
+
+- [x] Package compact volume and brightness meters for both themes
+- [ ] Verify mute, low and full volume on hardware

@@ -12,6 +12,11 @@ theme="$(GET_VAR config theme/active)"
 hooks="$(GET_VAR config settings/advanced/user_init)"
 mkdir -p /tmp/ink41
 chmod +x "$index/ink-index" "$bin/love" "$bin/Skyscraper.aarch64" 2>/dev/null || :
+hub='/mnt/mmc/MUOS/application/Ink Library/ink-hub'
+if [ -f "$hub" ]; then
+ chmod +x "$hub" 2>/dev/null || :
+ setsid "$hub" </dev/null >/tmp/ink41/hub.log 2>&1 &
+fi
 setsid "$index/ink-index" </dev/null >/dev/null 2>&1 &
 if command -v SETUP_APP >/dev/null 2>&1; then
  SETUP_STAGE_OVERLAY

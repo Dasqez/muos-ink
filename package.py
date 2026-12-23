@@ -1,6 +1,6 @@
 """Assemble the five downloads from clean theme and ARM64 builds."""
 from pathlib import Path
-import hashlib
+import hashlib, io, runpy
 import shutil
 import zipfile
 
@@ -36,10 +36,10 @@ with binary.open("rb") as f:
     header = f.read(20)
 if header[:6] != b"\x7fELF\x02\x01" or header[18:20] != b"\xb7\x00":
     raise ValueError("Build ink-index for Linux ARM64 first")
-files.append(out / "Ink-Tools-4.2.0.zip")
-with zipfile.ZipFile(files[-1], "w", zipfile.ZIP_DEFLATED) as z:
+base = io.BytesIO()
+with zipfile.ZipFile(base, "w", zipfile.ZIP_DEFLATED) as z:
     app = "MUOS/application/Ink Index/"
-    tree(z, build / app.replace("MUOS/", "Indexer/MUOS/"), app, ("mux_launch.sh",))
+    tree(z, build / app.replace("MUOS/", "Indexer/MUOS/"), app, ("mux_launch.sh", "ink-index", "GO-LICENSE.txt", "glyph/inkindex.png"))
     for name in ("ink-index", "mux_launch.sh", "GO-LICENSE.txt"):
         z.write(ink / name, app + name)
     tree(z, ink / "monitor", "MUOS/application/Ink Monitor/")
@@ -51,6 +51,7 @@ with zipfile.ZipFile(files[-1], "w", zipfile.ZIP_DEFLATED) as z:
         z.write(ink / "ink-v4.sh", "Optional-Autostart/MUOS/hook/" + event + "/ink-v4.sh")
     z.write(root / "docs/automation.md", "AUTOMATION.md")
 
+files.append(runpy.run_path(str(root / "tools43.py"), init_globals={"base": base})["dest"])
 with (out / "SHA256SUMS").open("w", encoding="ascii", newline="\n") as sums:
     for f in files:
         with zipfile.ZipFile(f) as z:

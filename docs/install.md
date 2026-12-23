@@ -34,3 +34,9 @@ The system directory uses the full catalogue name even if your ROM folder is cal
 ## Update or remove
 
 Back up any custom layouts and aliases first. Repeat the copy and theme selection with the new files. To revert, select a stock theme, stop any Ink startup hooks and restore the backed-up layouts and theme folders. Remove only files added by Ink. Keep your games, saves and newly acquired artwork. If you installed Ink Tools, follow the separate removal steps in the automation guide first.
+
+### Adaptive artwork (Ink 3.1.1 and Tools 4.8.1)
+
+Install the matching Catalogue ZIP for your display and Ink Tools 4.8.1 alongside the theme. Keep just one catalogue resolution active. Ink Index needs the ROM card mounted to generate per-game borders. Without Index, the native images still display without dynamic borders. The first scan may take longer on large libraries.
+
+Scrappy keeps using the original box and preview folders. Index writes transparent layers in InkFrame_640 or InkFrame_720 and uses a small transparent marker in the resolution subfolder of box for missing covers. Do not copy these markers into the main box folder. Return to the game list after a scan to refresh cached artwork. Ink Library checks local artwork for installed titles first.

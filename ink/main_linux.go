@@ -29,7 +29,7 @@ func main() {
 	if os.MkdirAll(run, 0700) != nil {
 		return
 	}
-	status := func(s string) { put(join(app, "status.txt"), []byte("Ink Index 4.2.0\n"+s+"\n"), false) }
+	status := func(s string) { put(join(app, "status.txt"), []byte("Ink Index 4.8.1\n"+s+"\n"), false) }
 	if load() != nil {
 		status("Invalid aliases.txt")
 		return
@@ -62,7 +62,8 @@ func main() {
 	pause := join(app, "pause")
 	for {
 		now := time.Now()
-		if consume(run, "refresh") {
+		refresh := consume(run, "refresh")
+		if consume(run, "downloaded") || refresh {
 			next = time.Time{}
 			old = library{}
 		}
@@ -106,6 +107,11 @@ func main() {
 				}
 				queue = rep.Queue
 				old = l
+				for _, item := range l.games {
+					if e := item.frame(l.w); e != nil {
+						msg = "Frame cache write failed"
+					}
+				}
 				last = time.Now()
 				next = last.Add(30 * time.Second)
 				status(fmt.Sprintf("SD2 scanned, %d files checked, %d missing artwork\nLast result: %s", len(l.games), len(queue), msg))
@@ -187,6 +193,9 @@ func main() {
 				// Update artwork counts from this scan without resetting the stable-file timer.
 				if sd == "MOUNTED" {
 					rep.update(cur, failures)
+					if e := cur.frame(old.w); e != nil {
+						msg = "Frame cache write failed"
+					}
 				}
 			}
 			cur = game{}

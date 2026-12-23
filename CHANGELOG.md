@@ -1,5 +1,52 @@
 # Changelog
 
+## [4.8.1] — 2026-12-23
+
+- Ink Index, Library and the offline compositor now measure the cover separately from translucent Scrappy shadows. Original PNG files stay intact.
+- Update both theme packages to 3.1.1 for 640×480 and 720×720.
+
+- Show artwork headings only with the game panel. Empty History, Search and Explore now use a clear background.
+
+## [4.8.0] - 2026-12-23
+
+- Ink 3.1.0 themes and matching catalogue layouts use proportional cover frames and larger 4:3 previews.
+- Index refreshes transparent frames after scraping and during scans. Library prefers installed artwork and falls back to online artwork. Both show illustrated missing media.
+
+## [4.7.1] — 2026-12-23
+
+- Fix local QR sign-in in browsers that suppress the form origin under no-referrer. Keep strict origin validation.
+
+## [4.7.0] — 2026-12-23
+
+- Add optional PIN-protected Ink Vault sessions to Ink Library and Ink Monitor. Resume locked jobs on unlock.
+
+## [4.6.0] — 2026-12-23
+
+- Add local HTTPS pairing for Archive.org, temporary sessions and queue recovery in Ink Library and Ink Monitor.
+
+## [4.5.1] � 2026-12-23 (Ink Tools)
+
+- Reserve a new SD2 filename when the driver rejects no-replace rename. Stop automatic retries on HTTP 401.
+
+## [3.0.1] — 2026-12-23 (themes)
+
+- Use fixed 24 px PNGs for volume and brightness and a compact inverted meter above the footer at both resolutions.
+
+## [4.5.0] — 2026-12-23
+
+- Added single-ROM RAR extraction, Nintendo 64 catalogue support, conflict handling and verified cleanup.
+- Prioritize active jobs in Monitor and refresh Index after installation.
+
+## Ink Tools 4.4.0 — 2026-12-23
+
+- Added public RGSX metadata sync, offline startup and daily refresh in Ink Library.
+- Scan each system folder once when checking installed titles.
+
+## Ink Tools 4.3.0
+
+- Added Ink Downloads, Library and Updater. See [setup and controls](docs/library.md).
+- Added transfer status to Monitor and download-triggered rescans to Index.
+
 ## Ink Tools 4.2.0
 
 - Added Mega-CD folder aliases, an unknown-system fallback and dedicated application icons.

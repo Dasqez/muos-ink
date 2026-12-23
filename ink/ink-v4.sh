@@ -17,5 +17,10 @@ fi
 case "$MUOS_HOOK_EVENT" in
  startup|awake|network_connect) date +%s > "/tmp/ink41/$MUOS_HOOK_EVENT" ;;
 esac
+hub='/mnt/mmc/MUOS/application/Ink Library/ink-hub'
+if [ -f "$hub" ]; then
+ chmod +x "$hub" 2>/dev/null || :
+ setsid "$hub" </dev/null >/tmp/ink41/hub.log 2>&1 &
+fi
 exec "$app/ink-index"
 

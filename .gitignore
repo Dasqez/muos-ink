@@ -17,3 +17,5 @@ Thumbs.db
 *.rom
 *.chd
 *.iso
+
+/ink/ink-hub
