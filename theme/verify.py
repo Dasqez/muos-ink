@@ -12,7 +12,7 @@ def verify():
     assert assets.testzip() is None
     paths={f.casefold():f for f in assets.namelist()}
     assert len(paths)==len(assets.namelist())
-    for w in [640,720]:
+    for w in WIDTHS:
      for k,n in names.items():
       data=assets.read(f'catalogue/{n}/InkV3_{w}/default.png')
       assert Image.open(BytesIO(data)).size==(w//2,geometry(w)[4])
@@ -21,7 +21,7 @@ def verify():
    files=z.namelist()
    assert len(set(f.lower() for f in files))==len(files)
    assert all(not f.startswith('/') and '..' not in f.split('/') for f in files)
-   for res in ['640x480','720x720']:
+   for res in ['640x480','720x720','1024x768']:
     for m,n in [('muxlaunch',8),('muxconfig',7)]:
      assert len([p for p in files if p.startswith(res+'/glyph/'+m+'/') and p.endswith('.png')])==n
     assert res+'/image/screensaver.png' in files
@@ -44,7 +44,7 @@ def verify():
   save(src/'preview/B.png',sample(False).getvalue())
   save(src/'preview/A.png',b'bad')
   save(p/'games.csv','filename,title,metadata\nC,Lost Game,2001\n')
-  for w in [640,720]:
+  for w in WIDTHS:
    out=p/str(w)
    compose(src,'GBA',w,out,p/'games.csv',3)
    assert len(list((out/'OptionalTriggers').rglob('*.png')))==2

@@ -23,6 +23,7 @@
 |---|---|---|
 | 640 × 480 · 4:3 | RG35XX and RG40XX variants with this display | [Download 640 × 480](downloads/Catalogue-640x480.zip) |
 | 720 × 720 · 1:1 | RG CubeXX | [Download 720 × 720](downloads/Catalogue-720x720.zip) |
+| 1024 × 768 · 4:3 | TrimUI Brick | [Download 1024 × 768](downloads/Catalogue-1024x768.zip) (build with `theme/build.py`; not yet published) |
 
 [SHA-256 checksums](downloads/SHA256SUMS) · Back up SD1 before merging files. On GitHub, open the desired file and choose **Download raw file**. For release downloads, rename Sage-Ink.muxthm to Sage Ink.muxthm and Monochrome-Paper.muxthm to Monochrome Paper.muxthm before installing.
 

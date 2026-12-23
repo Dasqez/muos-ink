@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a 1024 × 768 build (TrimUI Brick) to the theme generator, catalogue layouts and verifier. Dimensions are the 640 × 480 layout scaled by 1.6. Ink Tools (indexer and monitor) still ship only 640 and 720 assets.
+
 ## Ink Tools 4.2.0
 
 - Added Mega-CD folder aliases, an unknown-system fallback and dedicated application icons.

@@ -43,7 +43,7 @@ if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('source',type=Path)
  p.add_argument('--system',required=True,choices=list(names))
- p.add_argument('--width',type=int,choices=[640,720],default=640)
+ p.add_argument('--width',type=int,choices=list(WIDTHS),default=640)
  p.add_argument('--out',required=True,type=Path)
  p.add_argument('--table',type=Path)
  p.add_argument('--theme',choices=list(PALETTES),default='Sage Ink')

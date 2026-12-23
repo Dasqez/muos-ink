@@ -24,7 +24,7 @@ def tree(z, folder, prefix="", skip=()):
 for theme in ["Sage Ink", "Monochrome Paper"]:
     files.append(Path(shutil.copy(build / (theme + ".muxthm"), out)))
 
-for size in ["640x480", "720x720"]:
+for size in ["640x480", "720x720", "1024x768"]:
     files.append(out / ("Catalogue-" + size + ".zip"))
     with zipfile.ZipFile(files[-1], "w", zipfile.ZIP_DEFLATED) as z:
         tree(z, build / "Catalogue" / size)

@@ -20,7 +20,7 @@ def scheme(w,bg):
  h,head,foot,b,top,rows,cover,shot=geometry(w)
  ink=INK[1:];bg=bg[1:]
  data=dict(background=dict(BACKGROUND=bg,BACKGROUND_ALPHA=255,BACKGROUND_GRADIENT_DIRECTION=0),
-  font=dict(FONT_LIST_SIZE=17 if w==640 else 20,FONT_HEADER_SIZE=14 if w==640 else 16,FONT_FOOTER_SIZE=13 if w==640 else 15,FONT_PANEL_SIZE=16,FONT_LIST_PAD_LEFT=38,FONT_LIST_PAD_RIGHT=12),
+  font=dict(FONT_LIST_SIZE=pick(w,17,20,27),FONT_HEADER_SIZE=pick(w,14,16,22),FONT_FOOTER_SIZE=pick(w,13,15,21),FONT_PANEL_SIZE=16,FONT_LIST_PAD_LEFT=38,FONT_LIST_PAD_RIGHT=12),
   glyph=dict(HEADER=24,FOOTER=20,LIST=22,GRID=42),
   status=dict(ALIGN=1,PADDING_RIGHT=71),date=dict(DATETIME_ALIGN=3,DATETIME_TEXT=ink,PADDING_RIGHT=12),
   header=dict(HEADER_HEIGHT=head,HEADER_BACKGROUND_ALPHA=0,HEADER_TEXT=ink,HEADER_TEXT_ALIGN=2,PADDING_LEFT=122,PADDING_RIGHT=207),
@@ -36,12 +36,12 @@ def scheme(w,bg):
   charging=dict(CHARGER_BACKGROUND=bg,CHARGER_TEXT=ink),
   verbose=dict(VERBOSE_BOOT_BACKGROUND=bg,VERBOSE_BOOT_TEXT=ink),
   image_list=dict(IMAGE_LIST_ALPHA=255,IMAGE_LIST_RADIUS=0,IMAGE_LIST_RECOLOUR_ALPHA=0,IMAGE_LIST_PAD_LEFT=0,IMAGE_LIST_PAD_RIGHT=0,IMAGE_LIST_PAD_TOP=0,IMAGE_LIST_PAD_BOTTOM=0),
-  misc=dict(CONTENT_ALIGNMENT=0,CONTENT_ITEM_COUNT=10 if w==640 else 14,CONTENT_WIDTH=w-28,CONTENT_HEIGHT=b-12,CONTENT_PADDING_LEFT=14,CONTENT_PADDING_TOP=6))
+  misc=dict(CONTENT_ALIGNMENT=0,CONTENT_ITEM_COUNT=pick(w,10,14,16),CONTENT_WIDTH=w-28,CONTENT_HEIGHT=b-12,CONTENT_PADDING_LEFT=14,CONTENT_PADDING_TOP=6))
  for sec in ['battery','network','bluetooth']:
   data[sec]={sec.upper()+'_'+state:ink for state in (['NORMAL','ACTIVE','LOW'] if sec=='battery' else ['NORMAL','ACTIVE'])}
  data['navigation']={'NAV_'+k+'_'+v:ink for k in 'LR UD A B C X Y Z MENU'.split() for v in ['GLYPH','TEXT']}
  split=dict(misc=dict(CONTENT_ALIGNMENT=0,CONTENT_ITEM_COUNT=rows,CONTENT_WIDTH=w//2-24,CONTENT_HEIGHT=b-top-5,CONTENT_PADDING_LEFT=12,CONTENT_PADDING_TOP=top),
-  font=dict(FONT_LIST_SIZE=15 if w==640 else 17),glyph=dict(LIST=17))
+  font=dict(FONT_LIST_SIZE=pick(w,15,17,24)),glyph=dict(LIST=pick(w,17,17,27)))
  return ini(data),ini(split)
 def layout(w,mode='native'):
  h,head,foot,b,top,rows,cover,shot=geometry(w)
@@ -133,7 +133,7 @@ def build():
   for sys,s in drawings.items():
    save(design/theme/'system'/(sys+'.svg'),svg(s))
    save(design/theme/'system'/(sys+'.png'),rendering(sys,300,theme))
- for w in [640,720]:
+ for w in WIDTHS:
   h,head,*_=geometry(w);res=f'{w}x{h}'
   cat=DEST/'Catalogue'/res/'MUOS/info/catalogue'
   save(cat/'Folder.ini',folder_layout(w))
@@ -177,7 +177,7 @@ def build():
    demo=mock(w,wall,panel(w,'GBA',sample(True),sample(False),'LIGHTHOUSE RUN','2026  /  PLATFORMER  /  TIDE',158,name))
    save(DEST/'previews'/(name.replace(' ','-')+'-'+res+'.png'),demo)
    save(root/res/'preview.png',demo.resize((int(w*.45),int(h*.45)),Image.Resampling.LANCZOS))
-   if w==720:
+   if w==WIDTHS[-1]:
     archive(DEST/'assets'/name,root/'assets.muxzip')
     archive(root,DEST/(name+'.muxthm'))
 from views import folder_layout,system_view,menus,sprite,index_assets

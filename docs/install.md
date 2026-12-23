@@ -5,7 +5,7 @@ You can use the menus without a network connection, a second card or the optiona
 ## Before you copy anything
 
 1. Shut down the handheld and back up SD1. Include `MUOS/theme`, `MUOS/info/catalogue`, `MUOS/application` and `MUOS/hook`. Record your current theme and box art settings.
-2. Choose the catalogue for your actual screen. Use 640×480 on matching RG35XX / RG40XX models or 720×720 on RG CubeXX. Both layouts write the same filenames. Install only one.
+2. Choose the catalogue for your actual screen. Use 640×480 on matching RG35XX / RG40XX models 720×720 on RG CubeXX or 1024×768 on TrimUI Brick. Both layouts write the same filenames. Install only one.
 3. Extract the catalogue ZIP on your computer. Merge its top-level `MUOS` folder into the root of SD1. Confirm that `SD1:/MUOS/info/catalogue/Folder.ini` exists. If you see `MUOS/MUOS`, the copy is one level too deep.
 
 The catalogue replaces matching layout INIs for Folder and the supported systems. It affects other themes using that catalogue. If you keep your catalogue elsewhere, use its active location for theme-only use. Ink Index requires the SD1 path above.

@@ -35,10 +35,14 @@ aliases={'MD':['Genesis','Mega Drive'],'DC':['Dreamcast'],'MAME':['Arcade','MAME
 names['MCD']='Sega Mega CD - Sega CD'
 titles['MCD']='SEGA MEGA-CD'
 aliases['MCD']=['Sega Mega-CD','Sega Mega CD','Mega CD','Mega-CD','Sega CD','SegaCD','MegaCD','MDCD','Sega Mega-CD - Sega CD','Sega - Mega-CD - Sega CD','Mega CD - Sega CD','Sega MegaCD','Sega-CD']
+WIDTHS=(640,720,1024)
+def pick(w,a,b,c):
+ return a if w==640 else b if w==720 else c
 def geometry(w):
  # Screen, header, footer, panel, list region, box media, screenshot media
  if w==640:return 480,60,36,380,56,11,(480,94,180,132),(480,272,182,114)
- return 720,72,48,596,74,16,(540,144,238,218),(540,441,258,181)
+ if w==720:return 720,72,48,596,74,16,(540,144,238,218),(540,441,258,181)
+ return 768,96,58,608,90,17,(768,150,288,211),(768,435,291,182)
 I=INK
 def wrap(s,x=0,y=0,a=0):
  return f'<g transform="translate({x} {y}) rotate({a})">{s}</g>'
@@ -106,8 +110,8 @@ def rendering(k,size,theme):
 def tile(w,sys,count=None,theme='Sage Ink'):
  h,head,foot,b,top,rows,cover,shot=geometry(w)
  im=Image.new('RGBA',(w//2,top))
- paste(im,rendering(sys,68 if w==640 else 88,theme),w//14,top//2,True)
- text(im,w*0.306,top//2,titles[sys],18 if w==640 else 20,w//2-w//7-18)
+ paste(im,rendering(sys,pick(w,68,88,109),theme),w//14,top//2,True)
+ text(im,w*0.306,top//2,titles[sys],pick(w,18,20,29),w//2-w//7-18)
  ImageDraw.Draw(im).line((12,top-2,w//2-12,top-2),INK,2)
  return im
 def frames(w):
@@ -115,7 +119,7 @@ def frames(w):
  im=Image.new('RGBA',(w,b)); d=ImageDraw.Draw(im)
  for (x,y,a,k),label in [(cover,'BOX ART'),(shot,'GAMEPLAY PREVIEW')]:
   yy=y-k//2-16
-  if label=='BOX ART':yy=16 if w==640 else 19
+  if label=='BOX ART':yy=pick(w,16,19,26)
   else:yy-=9
   for sign in (-1,1):
    edge=x+sign*(w//4-14)
