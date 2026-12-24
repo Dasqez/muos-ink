@@ -153,7 +153,10 @@ def build():
    root=DEST/'themes'/name
    save(root/'name.txt',name)
    save(root/'version.txt','2612')
-   save(root/'credits.txt',name+' 3.1.1\nIBM Plex Mono\n'+(ROOT/'OFL.txt').read_text(encoding='utf8'))
+   save(root/'credits.txt',name+' 3.2.0\nIBM Plex Mono\n'+(ROOT/'OFL.txt').read_text(encoding='utf8'))
+   for cue in ('navigate','confirm','back','option','error','startup'):
+    sound=Path('sound')/(cue+'.wav')
+    save(root/sound,(ROOT/sound).read_bytes())
    save(root/'font/default.ttf',Path(FONT).read_bytes())
    for k,code in keys():
     # Volume and brightness have no SVG size hint in muOS. Ship fixed-size PNGs only.

@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## [4.9.0] — 2026-12-24
 
-- Added a 1024 × 768 build (TrimUI Brick) to the theme generator, catalogue layouts and verifier. Dimensions are the 640 × 480 layout scaled by 1.6. Ink Tools (indexer and monitor) still ship only 640 and 720 assets.
+- Ink Monitor adds a Sound tab for Default, Paper and Silent.
+- Sage Ink and Monochrome Paper 3.2.0 share six Paper effects for muOS 2612.
+- Added 1024 × 768 themes and a catalogue for TrimUI Brick by [@dmaglio](https://github.com/Dasqez/muos-ink/pull/1). Ink Tools still support 640 × 480 and 720 × 720 only.
 
 ## [4.8.1] — 2026-12-23
 

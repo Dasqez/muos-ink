@@ -5,7 +5,7 @@ local tmp="/tmp/ink41/"
 local W,H,tall,top,bottom,scale,theme,hooks,mode,wall,ink,paper
 local fonts,pics={},{}
 local tab,pos,detail,confirm,offset=1,1,false,false,0
-local pages={"Overview","Systems","Errors","Diagnostics","Downloads"}
+local pages={"Overview","Systems","Errors","Diagnostics","Downloads","Sound"}
 local live,total,systems,errors,paused,running,lastBoot
 local timer,notice,untilTime=0,"",0
 local function read(path)
@@ -41,7 +41,7 @@ local function refresh()
  local f=io.open(root.."pause","rb");paused=f~=nil;if f then f:close() end
  lastBoot=tonumber(read(tmp.."startup"))
  running=math.abs(os.time()-(tonumber(live[2]) or 0))<20
- pos=math.min(pos,math.max(1,tab==2 and #systems or #errors))
+ if tab==2 or tab==3 then pos=math.min(pos,math.max(1,tab==2 and #systems or #errors)) end
 end
 local function palette()
  local mono=mode==2 or (mode==0 and theme:lower():find("mono"))
@@ -214,6 +214,21 @@ local function pct(done,all)
  return string.format("%.1f%%",math.floor(1000*done/all)/10)
 end
 local function middle(t)return math.floor(top+(bottom-top)*t)end
+local sound=require("profiles")
+local function soundPage()
+ text("NAVIGATION SOUND",20,middle(.21),18)
+ text("SYSTEM-WIDE",20,middle(.21),14,W-40,"r")
+ for i,item in ipairs(sound.items) do
+  local y=middle(.37+.17*(i-1))
+  local selected=pos==i
+  if selected then g.setColor(ink);g.rectangle("fill",16,y-22,W-32,44) end
+  text(item[1],28,y,18,125,"l",selected)
+  text(item[2],164,y,14,W-285,"l",selected)
+  if i==sound.active then text(i==2 and not sound.supported(theme) and "OTHER" or "ACTIVE",20,y,14,W-48,"r",selected) end
+ end
+ rule(middle(.82))
+ text("Up / Down to choose     Restart muOS after applying",16,middle(.91),14,W-32,"c")
+end
 local function icon(n,x,y)g.setColor(ink);g.draw(pics[n],x,y-12)end
 local function overview()
  local all,complete=tonumber(total[3]),tonumber(total[6])
@@ -303,13 +318,14 @@ function love.draw()
  if mode~=3 then g.draw(wall) else g.clear(paper);text("muOS",17,top/2,23);rule(top);rule(bottom) end
  text("INK MONITOR",119,top/2,24,W-238,"c")
  text(os.date("%H:%M"),W-120,top/2,20,100,"r")
- local span=(W-32)/5
+ local span=(W-32)/#pages
  for i,s in ipairs(pages) do
   local x=16+span*(i-1)
   if i==tab then g.setColor(ink);g.rectangle("fill",x,top+9,span,middle(.115)-top-9) end
-  text(s:upper(),x,(top+9+middle(.115))/2,15,span,"c",i==tab)
+  text(s:upper(),x,(top+9+middle(.115))/2,13,span,"c",i==tab)
  end
- if tab==5 then
+ if tab==6 then soundPage()
+ elseif tab==5 then
   local i=0
   local ordered,history={},{}
   for row in read(tmp.."hub"):gmatch("[^\r\n]+") do
@@ -338,6 +354,7 @@ function love.draw()
  elseif tab==1 then overview() elseif tab==4 then diagnostics() elseif detail then errorInfo() else listing(tab==3) end
  span=(W-32)/4
  local footer={tab==5 and "A Account" or "A Refresh","X Logs",paused and "Y Resume" or "Y Pause","B Back"}
+ if tab==6 then footer[1]="A Apply" end
  if tab==4 then footer[1]="A Test" elseif tab==3 then footer[1]=confirm and "A Confirm" or "A Details" end
  if love.timer.getTime()<untilTime then text(notice,16,(bottom+H)/2,15,W-32,"c")
  else
@@ -360,7 +377,15 @@ local function action(k)
  end
  if k=="b" then love.event.quit()
  elseif k=="left" or k=="right" or k=="x" then
-  tab=k=="x" and 3 or (tab-1+(k=="right" and 1 or -1))%5+1;pos=1
+  tab=k=="x" and 3 or (tab-1+(k=="right" and 1 or -1))%#pages+1
+  pos=tab==6 and sound.active or 1
+  sound.play(theme,"option")
+ elseif tab==6 and (k=="up" or k=="down") then
+  pos=(pos-1+(k=="down" and 1 or -1))%#sound.items+1
+  sound.play(theme,"navigate")
+ elseif tab==6 and k=="a" then
+  local ok,msg=sound.apply(pos,theme)
+  say(msg);sound.play(theme,ok and "confirm" or "error")
  elseif k=="up" or k=="down" then
   local n=tab==2 and #systems or tab==3 and #errors or 0
   if n>0 then pos=(pos-1+(k=="down" and 1 or -1))%n+1 end

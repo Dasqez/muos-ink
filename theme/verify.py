@@ -8,6 +8,9 @@ def verify():
  for name in PALETTES:
   with zipfile.ZipFile(DEST/(name+'.muxthm')) as z:
    assert z.testzip() is None
+   for cue in ('navigate','confirm','back','option','error','startup'):
+    path='sound/'+cue+'.wav'
+    assert z.read(path)==(ROOT/path).read_bytes()
    with zipfile.ZipFile(BytesIO(z.read('assets.muxzip'))) as assets:
     assert assets.testzip() is None
     paths={f.casefold():f for f in assets.namelist()}

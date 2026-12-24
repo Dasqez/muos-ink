@@ -40,3 +40,10 @@ Back up any custom layouts and aliases first. Repeat the copy and theme selectio
 Install the matching Catalogue ZIP for your display and Ink Tools 4.8.1 alongside the theme. Keep just one catalogue resolution active. Ink Index needs the ROM card mounted to generate per-game borders. Without Index, the native images still display without dynamic borders. The first scan may take longer on large libraries.
 
 Scrappy keeps using the original box and preview folders. Index writes transparent layers in InkFrame_640 or InkFrame_720 and uses a small transparent marker in the resolution subfolder of box for missing covers. Do not copy these markers into the main box folder. Return to the game list after a scan to refresh cached artwork. Ink Library checks local artwork for installed titles first.
+## Navigation sounds in Ink Monitor 4.9.0
+
+Select Sage Ink or Monochrome Paper 3.2.0. Open Applications → Ink Monitor and press Left from Overview to reach Sound. Choose with Up or Down, press A to apply and restart muOS to reload its audio cache.
+
+Default uses system sounds. Paper uses the active theme's sounds. Both enable the startup chime. Silent disables navigation sounds and the chime. These settings follow you across themes. The navigation volume stays unchanged. Startup playback depends on device support and boot passcode settings.
+
+Paper includes navigation, confirmation, back, error, option and startup effects. Monitor plays the option effect when changing tabs. Other menus choose their own muOS event.
