@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a 1024 × 768 build (TrimUI Brick) to the theme generator, catalogue layouts and verifier. Dimensions are the 640 × 480 layout scaled by 1.6. Ink Tools (indexer and monitor) still ship only 640 and 720 assets.
+
 ## [4.8.1] — 2026-12-23
 
 - Ink Index, Library and the offline compositor now measure the cover separately from translucent Scrappy shadows. Original PNG files stay intact.

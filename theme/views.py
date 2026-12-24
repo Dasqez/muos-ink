@@ -29,7 +29,7 @@ def menus(root,res,w,name,wall):
    im=Image.new('RGBA',(w-16,b-12));d=ImageDraw.Draw(im);cx=w//2-8;cy=int(b*.39)
    for step in [-1,0,1]:
     k=(j+step)%len(menu);x=cx+step*int(w*.326)
-    size=([208,106] if w==640 else [244,122])[abs(step)]
+    size=pick(w,[208,106],[244,122],[333,170])[abs(step)]
     paste(im,graphic(k+offset,size,name),x,cy,True)
     text(im,x,cy+size//2+(21 if not step else 16),menu[k].upper(),(32 if not step else 16),w//2 if not step else w//4)
    for sign in (-1,1):
@@ -43,12 +43,12 @@ def menus(root,res,w,name,wall):
     proof=wall.copy();proof.alpha_composite(im,(8,geometry(w)[1]+8))
     save(DEST/'previews'/(name.replace(' ','-')+'-'+res+'-'+mod+'.png'),proof)
  for dest in ([root,root/res] if w==640 else [root/res]):
-  save(dest/'scheme/muxcollect.ini',encode(dict(misc=dict(CONTENT_WIDTH=w-32,CONTENT_PADDING_LEFT=16,CONTENT_ITEM_COUNT=6 if w==640 else 8),glyph=dict(LIST=33),font=dict(FONT_LIST_SIZE=20))))
+  save(dest/'scheme/muxcollect.ini',encode(dict(misc=dict(CONTENT_WIDTH=w-32,CONTENT_PADDING_LEFT=16,CONTENT_ITEM_COUNT=pick(w,6,8,10)),glyph=dict(LIST=33),font=dict(FONT_LIST_SIZE=20))))
 def system_view(w,sys,theme):
  b=geometry(w)[3];x=w//2
  im=Image.new('RGBA',(w,b),'#9DA7A2' if theme=='Sage Ink' else '#E7E7E7')
- paste(im,rendering(sys,343 if w==640 else 465,theme),x,int(b*.30),True)
- text(im,x,int(b*.62),titles[sys],29 if w==640 else 34,w-32)
+ paste(im,rendering(sys,pick(w,343,465,549),theme),x,int(b*.30),True)
+ text(im,x,int(b*.62),titles[sys],pick(w,29,34,46),w-32)
  return im
 def index_assets():
  app=DEST/'Indexer/MUOS/application/Ink Index'
