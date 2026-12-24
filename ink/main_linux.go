@@ -29,7 +29,7 @@ func main() {
 	if os.MkdirAll(run, 0700) != nil {
 		return
 	}
-	status := func(s string) { put(join(app, "status.txt"), []byte("Ink Index 4.8.1\n"+s+"\n"), false) }
+	status := func(s string) { put(join(app, "status.txt"), []byte("Ink Index 4.9.0\n"+s+"\n"), false) }
 	if load() != nil {
 		status("Invalid aliases.txt")
 		return

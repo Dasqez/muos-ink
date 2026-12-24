@@ -1,4 +1,4 @@
-# Ink Tools 4.8.1
+# Ink Tools 4.9.0
 
 ## Archive.org access
 
@@ -53,4 +53,4 @@ For Choose or Conflict, open SD2/.ink on a computer with hidden files visible. I
 
 - Library — X searches across systems. A types, X deletes, START applies. In Games use L/R for filters, left/right for regions, Y for favourites and SELECT for a random entry.
 - Downloads — A pauses or retries, X requests cancellation, Y toggles history. Leave 64 MiB free on SD2. Partial files under .ink can resume if the server supports ranges and validators. After fixing storage or network issues retry with A. Check the console path /tmp/ink41/hub for worker status.
-- Updater — X checks releases, START shows notes, A requests installation and A confirms. Only supported packages with GitHub SHA-256 digests qualify. Back up both cards first. Y requests restoration of the most recent package backup. Reboot manually after installation or restoration. The initial local version baseline assumes Ink Tools 4.8.1 and Scrappy 8.0.8. The muOS entry is informational. Follow the [official instructions](https://muos.dev/release/current) for firmware.
+- Updater — X checks releases, START shows notes, A requests installation and A confirms. Only supported packages with GitHub SHA-256 digests qualify. Back up both cards first. Y requests restoration of the most recent package backup. Reboot manually after installation or restoration. The initial local version baseline assumes Ink Tools 4.9.0 and Scrappy 8.0.8. The muOS entry is informational. Follow the [official instructions](https://muos.dev/release/current) for firmware.

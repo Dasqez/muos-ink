@@ -1,4 +1,4 @@
-"""Assemble the five downloads from clean theme and ARM64 builds."""
+"""Assemble the six downloads from clean theme and ARM64 builds."""
 from pathlib import Path
 import hashlib, io, runpy
 import shutil

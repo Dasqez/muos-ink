@@ -43,7 +43,7 @@ func check() error {
 		if json.Unmarshal(b, &r) != nil {
 			return invalid
 		}
-		local := first(strings.TrimSpace(read(join(data, fmt.Sprint("installed", i)))), []string{"4.8.1", "8.0.8"}[i])
+		local := first(strings.TrimSpace(read(join(data, fmt.Sprint("installed", i)))), []string{"4.9.0", "8.0.8"}[i])
 		for _, a := range r.Assets {
 			key := ""
 			switch {
@@ -285,7 +285,7 @@ func update(op, key string) string {
 	}
 	p := join(data, fmt.Sprint("installed", i))
 	if key == "Tools" || key == "Scrappy" {
-		if !newer(a.Version, first(strings.TrimSpace(read(p)), []string{"4.8.1", "8.0.8"}[i])) {
+		if !newer(a.Version, first(strings.TrimSpace(read(p)), []string{"4.9.0", "8.0.8"}[i])) {
 			return "Already current or newer"
 		}
 	}

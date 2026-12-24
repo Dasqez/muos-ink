@@ -287,7 +287,7 @@ end
 local function diagnostics()
  local stamp=tonumber(live[11]) or 0
  local rows={
- {"Ink Index 4.8.1",running and "RUNNING" or "NO HEARTBEAT"},
+ {"Ink Index 4.9.0",running and "RUNNING" or "NO HEARTBEAT"},
  {"User Hook Scripts",hooks and "ENABLED" or "OFF / UNKNOWN"},
  {"Startup hook this boot",lastBoot and os.date("%H:%M:%S",lastBoot) or "NOT SEEN"},
  {"Last SD2 scan",stamp>0 and os.date("%H:%M:%S",stamp) or "NONE"},

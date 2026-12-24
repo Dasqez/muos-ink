@@ -40,7 +40,7 @@ for name,d in icons.items():
 if (root/'docs/library.md').exists():files['LIBRARY.md']=(root/'docs/library.md').read_bytes()
 for dep in ('rardecode','x-sys','qrcode','x-crypto'):
  files['LICENSE-'+dep+'.txt']=(ink/(dep+'-LICENSE.txt')).read_bytes()
-dest=out/'Ink-Tools-4.8.1.zip'
+dest=out/'Ink-Tools-4.9.0.zip'
 with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
  for n,b in files.items():
   if n.endswith('.sh'):assert b'\r' not in b

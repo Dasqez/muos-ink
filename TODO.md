@@ -1,7 +1,7 @@
 - [ ] Verify menu volume, boot chime and profile switching after a cold boot on the handheld
-- [x] Package Paper WAVs and test the Ink Monitor Sound tab at both resolutions
-- [ ] Check empty and populated History on hardware with themes 3.1.1
-- [ ] Confirm 4.8.1 frame alignment, two consecutive missing covers and refresh after Scrappy on hardware
+- [x] Package Paper WAVs and test the Ink Monitor Sound tab at 640x480 and 720x720
+- [ ] Check empty and populated History on hardware with themes 3.2.0
+- [ ] Confirm 4.9.0 frame alignment, two consecutive missing covers and refresh after Scrappy on hardware
 - [ ] Verify Vault socket, unlock after reboot and live account access on the handheld
 - [x] Test translucent shadow bounds and empty History layouts on desktop
 - [x] Fix browser POST origin for QR pairing
