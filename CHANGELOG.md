@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.3.1-test.2] — 2026-12-29
+
+### Ink themes for TrimUI Brick (issue #2)
+
+- Package the seven-position muOS 2612 menu with unpacked artwork for both themes.
+- Match Collection to the Explore list area at 1024 × 768 and retain the 180 px status padding.
+- Move poster art and titles down 64 px and add the Nintendo Game and Watch folder alias.
+- Separate fresh-install folder triggers so existing artwork can be skipped.
+
+## [3.3.1-test.1] — 2026-12-28
+
+### Ink themes for TrimUI Brick (issue #2)
+
+- Bundle each theme with its own unpacked catalogue for muOS 2606.0.
+- Set the 1024 × 768 status padding to 180. Keep the 3.3.0 posters and layouts unchanged pending screenshots.
+
 ## [4.9.0] — 2026-12-24
 
 - Ink Monitor adds a Sound tab for Default, Paper and Silent.

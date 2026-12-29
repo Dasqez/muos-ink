@@ -11,6 +11,7 @@ def save(file,content):
  elif isinstance(content,bytes):file.write_bytes(content)
  else:content.save(file)
 def archive(directory,out):
+ out.parent.mkdir(parents=True,exist_ok=True)
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
   for f in sorted(directory.rglob('*')):
    if f.is_file():z.write(f,f.relative_to(directory).as_posix())
@@ -22,7 +23,7 @@ def scheme(w,bg):
  data=dict(background=dict(BACKGROUND=bg,BACKGROUND_ALPHA=255,BACKGROUND_GRADIENT_DIRECTION=0),
   font=dict(FONT_LIST_SIZE=pick(w,17,20,27),FONT_HEADER_SIZE=pick(w,14,16,22),FONT_FOOTER_SIZE=pick(w,13,15,21),FONT_PANEL_SIZE=16,FONT_LIST_PAD_LEFT=38,FONT_LIST_PAD_RIGHT=12),
   glyph=dict(HEADER=24,FOOTER=20,LIST=22,GRID=42),
-  status=dict(ALIGN=1,PADDING_RIGHT=71),date=dict(DATETIME_ALIGN=3,DATETIME_TEXT=ink,PADDING_RIGHT=12),
+  status=dict(ALIGN=1,PADDING_RIGHT=180 if w==1024 else 71),date=dict(DATETIME_ALIGN=3,DATETIME_TEXT=ink,PADDING_RIGHT=12),
   header=dict(HEADER_HEIGHT=head,HEADER_BACKGROUND_ALPHA=0,HEADER_TEXT=ink,HEADER_TEXT_ALIGN=2,PADDING_LEFT=122,PADDING_RIGHT=207),
   footer=dict(FOOTER_HEIGHT=foot,FOOTER_BACKGROUND_ALPHA=0,FOOTER_TEXT=ink),
   list=dict(LIST_DEFAULT_BACKGROUND_ALPHA=0,LIST_DEFAULT_RADIUS=2,LIST_DEFAULT_BORDER_WIDTH=0,LIST_DEFAULT_TEXT=ink,LIST_DEFAULT_GLYPH_RECOLOUR=ink,LIST_DEFAULT_GLYPH_RECOLOUR_ALPHA=255,LIST_DEFAULT_GLYPH_PAD_LEFT=9,LIST_DEFAULT_GLYPH_PAD_RIGHT=8,LIST_DEFAULT_LABEL_LONG_MODE=1,LIST_DEFAULT_SHADOW_ALPHA=0,LIST_FOCUS_SHADOW_ALPHA=0,LIST_FOCUS_BORDER_WIDTH=0,LIST_FOCUS_BACKGROUND=ink,LIST_FOCUS_BACKGROUND_ALPHA=255,LIST_FOCUS_GRADIENT_START=255,LIST_FOCUS_GRADIENT_STOP=255,LIST_FOCUS_GRADIENT_DIRECTION=0,LIST_FOCUS_TEXT=bg,LIST_FOCUS_GLYPH_RECOLOUR=bg,LIST_FOCUS_GLYPH_RECOLOUR_ALPHA=255,LIST_DISABLED_TEXT='515755'),
@@ -40,7 +41,7 @@ def scheme(w,bg):
  for sec in ['battery','network','bluetooth']:
   data[sec]={sec.upper()+'_'+state:ink for state in (['NORMAL','ACTIVE','LOW'] if sec=='battery' else ['NORMAL','ACTIVE'])}
  data['navigation']={'NAV_'+k+'_'+v:ink for k in 'LR UD A B C X Y Z MENU'.split() for v in ['GLYPH','TEXT']}
- split=dict(misc=dict(CONTENT_ALIGNMENT=0,CONTENT_ITEM_COUNT=rows,CONTENT_WIDTH=w//2-24,CONTENT_HEIGHT=b-top-5,CONTENT_PADDING_LEFT=12,CONTENT_PADDING_TOP=top),
+ split=dict(misc=split_list(w),
   font=dict(FONT_LIST_SIZE=pick(w,15,17,24)),glyph=dict(LIST=pick(w,17,17,27)))
  return ini(data),ini(split)
 def layout(w,mode='native'):
@@ -146,14 +147,14 @@ def build():
     folder='InkV3_'+str(w)
     assets=DEST/'assets'/theme/'catalogue'
     save(assets/name/folder/'default.png',icon)
-    for alias in {name,sys,*aliases.get(sys,[])}:
+    for alias in folder_names(sys):
      save(DEST/"OptionalTriggers"/res/"MUOS/info/catalogue/Folder/box"/(alias+".png"),Image.new("RGBA",(2,2)))
      save(assets/'Folder'/folder/(alias+'.png'),poster)
   for name,bg in PALETTES.items():
    root=DEST/'themes'/name
    save(root/'name.txt',name)
    save(root/'version.txt','2612')
-   save(root/'credits.txt',name+' 3.2.0\nIBM Plex Mono\n'+(ROOT/'OFL.txt').read_text(encoding='utf8'))
+   save(root/'credits.txt',name+' 3.3.1-test.2\nIBM Plex Mono\n'+(ROOT/'OFL.txt').read_text(encoding='utf8'))
    for cue in ('navigate','confirm','back','option','error','startup'):
     sound=Path('sound')/(cue+'.wav')
     save(root/sound,(ROOT/sound).read_bytes())
@@ -189,6 +190,16 @@ def build():
    if w==WIDTHS[-1]:
     archive(DEST/'assets'/name,root/'assets.muxzip')
     archive(root,DEST/(name+'.muxthm'))
+    # Build the eight-item carousel in isolation. Keep theme names stable for Ink Monitor.
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+     alt=Path(tmp)/name
+     shutil.copytree(root,alt)
+     save(alt/'version.txt','2606')
+     for width in WIDTHS:
+      resolution=f'{width}x{geometry(width)[0]}'
+      menus(alt,resolution,width,name,wallpaper(width,bg,name),'2606')
+     archive(alt,DEST/'2606'/(name+'.muxthm'))
 from views import folder_layout,system_view,menus,sprite,index_assets
 if __name__=='__main__':build(); index_assets()
 

@@ -35,6 +35,26 @@ aliases={'MD':['Genesis','Mega Drive'],'DC':['Dreamcast'],'MAME':['Arcade','MAME
 names['MCD']='Sega Mega CD - Sega CD'
 titles['MCD']='SEGA MEGA-CD'
 aliases['MCD']=['Sega Mega-CD','Sega Mega CD','Mega CD','Mega-CD','Sega CD','SegaCD','MegaCD','MDCD','Sega Mega-CD - Sega CD','Sega - Mega-CD - Sega CD','Mega CD - Sega CD','Sega MegaCD','Sega-CD']
+# Catalogue names drive headers. Folder names and short codes drive posters.
+extra_systems={
+ 'AMIGA':('Commodore Amiga','AMIGA',['Amiga 500','A500']),
+ 'A7800':('Atari 7800','ATARI 7800',['7800','Atari7800']),
+ 'C64':('Commodore C64','COMMODORE 64',['Commodore 64']),
+ 'DOOM':('Doom','DOOM',['PrBoom']),
+ 'WOLF3D':('Wolfenstein 3D','WOLFENSTEIN 3D',['Wolfenstein','ECWolf']),
+ 'GG':('Sega Game Gear','GAME GEAR',['Game Gear','GameGear']),
+ 'SMS':('Sega Master System','MASTER SYSTEM',['MS','Master System','MasterSystem']),
+ 'NGPC':('SNK Neo Geo Pocket - Color','NEO GEO POCKET COLOR',['Neo Geo Pocket Color','SNK Neo Geo Pocket Color','NeoGeo Pocket Color']),
+ 'PCE':('NEC PC Engine','PC ENGINE',['PC Engine','PCEngine','TurboGrafx-16','TG16']),
+ 'SCUMMVM':('ScummVM','SCUMMVM',['Scumm VM']),
+ 'SG1000':('Sega SG-1000','SG-1000',['SG-1000','Sega SG1000']),
+ 'GW':('Handheld Electronic - Game and Watch','GAME & WATCH',['Game & Watch','Game and Watch','Nintendo Game & Watch','Nintendo Game and Watch','GameWatch','G&W']),
+}
+for code,(catalogue,title,folders) in extra_systems.items():
+ names[code],titles[code],aliases[code]=catalogue,title,folders
+def folder_names(code):
+ # FAT and Windows are case insensitive, Linux builds must produce the same ZIP.
+ return tuple({v.casefold():v for v in [code,*aliases.get(code,[]),names[code]]}.values())
 WIDTHS=(640,720,1024)
 def pick(w,a,b,c):
  return a if w==640 else b if w==720 else c
@@ -43,6 +63,11 @@ def geometry(w):
  if w==640:return 480,60,36,380,56,11,(480,97,206,132),(480,284,184,138)
  if w==720:return 720,72,48,596,74,16,(540,152,282,236),(540,442,304,228)
  return 768,96,58,608,90,17,(768,150,288,211),(768,435,291,182)
+
+def split_list(w):
+ _,_,_,b,top,rows,*_=geometry(w)
+ return dict(CONTENT_ALIGNMENT=0,CONTENT_ITEM_COUNT=rows,CONTENT_WIDTH=w//2-24,
+             CONTENT_HEIGHT=b-top-5,CONTENT_PADDING_LEFT=12,CONTENT_PADDING_TOP=top)
 I=INK
 def wrap(s,x=0,y=0,a=0):
  return f'<g transform="translate({x} {y}) rotate({a})">{s}</g>'
@@ -99,6 +124,71 @@ def draw(base,light,dark):
  S['PICO8']=shell('M70 7H168V25H162V34H168V133H70V34H76V25H70Z')+r(79,13,80,86,4,2,D)+r(85,19,68,73,2,1.4,B)+p('M114 28H124V41H137V51H124V64H114V51H101V41H114Z',2,I)+label(119,79,'PICO-8',12)+r(89,108,60,25,2,2,D)+''.join(r(x,114,3,17,0,0,I) for x in range(94,148,6))+c(79,111,3)+c(159,111,3)
  S['PORTS']=body(41,6,156,98,7)+r(50,14,138,76,6,2,D)+p('M58 25Q58 20 65 20Q119 16 173 20Q180 20 180 25V79Q180 84 173 84Q119 88 65 84Q58 84 58 79Z',2,B)+p('M75 36L92 50L75 64M102 64H128',4)+dot(183,97,2)+r(160,94,13,5,2)+body(35,108,168,26,3)+r(47,114,66,13,2)+r(53,118,54,3,1,0,I)+vents(129,114,4,28,4,0)+key(185,121,6)+dot(169,121,2)
  S['MCD']=body(7,26,224,99,8)+body(13,17,112,98,6)+c(69,60,37,2,D)+c(69,60,32,1.8,B)+r(38,48,62,9,2,2,I)+p('M45 52H93',1,L)+label(69,72,'16-BIT',10)+key(28,99,6)+r(43,98,31,5,1,1.8,D)+r(94,98,20,6,2,1.6,I)+c(177,74,45,2,D)+c(177,74,40,1.8,B)+c(177,74,32,1.2)+c(177,74,9,2,L)+c(177,74,4,1.6,I)+p('M154 65L142 60M156 61L146 54M199 85L210 90M197 89L206 96')+label(177,96,'MEGA-CD',7)+key(219,113,5)+''.join(p(f'M18 {y}h9M111 {y}h9',1.3) for y in range(28,49,4))
+ # Keyboard computers, with a separate numeric pad on the Amiga.
+ for amiga in (True,False):
+  board=body(12,18,214,105,6 if amiga else 17)
+  if amiga:
+   board+=vents(25,24,5,146,3,0)+label(198,30,'A 500',9)+p('M15 45H223')
+  else:
+   board+=r(24,25,84,11,4,1.5,L)+label(66,30,'COMMODORE 64',8)+dot(202,31,3)
+  board+=r(22,48,193,65,4,2,D)
+  for row in range(5):
+   for j in range(14 if amiga else 15):
+    if row==4 and 3<=j<=10:continue
+    x=26+j*11
+    board+=r(x,52+row*12,9,10,1,1.2,L)+p(f'M{x+3} {55+row*12}h2',1)
+  board+=r(59,100,86,10,1,1.2,L)
+  for j in range(3 if amiga else 1):
+   for row in range(5 if amiga else 4):
+    board+=r(181+j*11 if amiga else 195,52+row*(12 if amiga else 15),9 if amiga else 16,10,2,1.4,B)
+  S['AMIGA' if amiga else 'C64']=board
+ S['A7800']=(shell('M36 17H202L222 114L215 125H24L17 114Z')+
+  vents(45,24,6,147,4,0)+r(74,38,90,20,2,2,D)+r(81,44,76,6,1,1,I)+
+  p('M26 69H211L214 87H22Z',2,L)+label(119,78,'7800   PRO SYSTEM',11)+
+  ''.join(r(x,97,24,10,3,2,D) for x in (36,66,149,179))+p('M19 114H220')+dot(119,102,3))
+ # First-person scenes inside a CRT, drawn on the same grid as the hardware.
+ for castle in (False,True):
+  monitor=body(36,7,166,113,9)+r(45,15,148,91,9,2,I)+r(49,19,140,83,7,1,L)
+  scene=p('M50 21L94 45H144L188 21M50 100L94 79H144L188 100M94 45V79M144 45V79',2)
+  if castle:
+   scene+=p('M103 79V61A16 16 0 0 1 135 61V79Z',2,D)
+   scene+=''.join(p(f'M{x} 60V79',2) for x in range(108,135,6))
+   for y in (41,61,81):
+    scene+=p(f'M50 {y}L94 {(y+62)//2}M188 {y}L144 {(y+62)//2}')
+   scene+=p('M69 32V46M69 61V76M81 53V61M169 32V46M169 61V76M157 53V61')
+  else:
+   scene+=p('M103 79V54H135V79Z',2,D)+p('M109 56V78M116 56V78M123 56V78M130 56V78')
+   for x in (59,73,84):
+    y=24+(x-50)//2
+    scene+=p(f'M{x} {y}V{121-y}M{238-x} {y}V{121-y}',4)
+   scene+=p('M85 22L103 34H135L153 22Z',2,D)+p('M119 22V34')
+  scene+=p('M104 101L111 82H127L134 101Z',2,B)+r(111,79,16,11,3,2,D)+dot(119,85,2)
+  S['WOLF3D' if castle else 'DOOM']=monitor+scene+vents(53,110,2,51,4,0)+dot(181,113,2)+body(69,122,101,9,2)
+ S['GG']=(body(9,18,220,105,23)+r(61,24,116,92,11,2,D)+lcd(74,37,90,69)+
+  label(119,30,'GAME GEAR',7)+cross(35,67,1.25)+key(193,76,9,'1')+key(213,62,9,'2')+
+  pill(192,40)+vents(187,97,5,26,4,-18)+dot(68,52,2))
+ S['SMS']=(shell('M28 22H207L225 98L214 119H22L11 98Z')+
+  p('M13 95H223L218 107H18Z',2,D)+p('M33 26L21 88H87L92 26Z',2,L)+
+  vents(37,34,10,42,5,0)+r(101,32,99,21,3,2,D)+r(108,39,85,6,1,1,I)+
+  label(152,64,'MASTER SYSTEM',9)+r(109,76,23,11,2,2,L)+r(139,76,23,11,2,2,L)+dot(193,82,3)+p('M42 112H97',3))
+ S['NGPC']=(shell('M22 29Q120 3 218 29Q235 65 216 110Q120 139 24 110Q5 65 22 29Z')+
+  r(65,23,109,96,12,2,I)+lcd(76,33,87,76)+c(40,70,19,2,D)+c(40,70,12,2,L)+
+  c(40,70,7,1.4)+key(190,74,8,'B')+key(209,62,8,'A')+pill(190,42)+vents(186,95,4,20,4,-12)+dot(56,42,2))
+ S['PCE']=(body(51,9,135,124,8)+r(59,17,119,108,5,1.5,L)+vents(68,23,5,100,4,0)+
+  label(119,53,'PC ENGINE',13)+r(70,65,96,54,3,2,D)+r(76,69,84,46,2,2,L)+
+  r(85,77,66,29,1,1.5,B)+label(118,91,'HuCARD',10)+p('M63 119H174',3)+dot(65,55,2))
+ S['SCUMMVM']=(body(18,9,151,108,8)+lcd(27,18,133,81)+p('M31 70H156M74 71V96M114 71V96')+
+  label(52,83,'LOOK',8)+label(94,83,'USE',8)+label(135,83,'OPEN',8)+
+  p('M55 60V36H98V60ZM55 46H98M72 44H81V51H72Z',2,L)+
+  p('M109 36V65L117 58L124 69L129 65L122 54H133Z',2,L)+body(56,119,76,12,3)+
+  p('M169 104C237 137 171 6 205 35V54',2)+body(185,54,40,65,16)+p('M186 79H224M205 55V79',2))
+ S['SG1000']=(body(22,23,196,95,6)+r(29,31,81,76,4,2,L)+vents(36,38,12,67,5,0)+
+  r(119,32,90,36,3,2,D)+r(126,46,76,7,1,1,I)+label(164,81,'SG-1000',12)+
+  r(121,94,23,9,2,2,L)+key(199,99,6)+p('M23 110H217'))
+ S['GW']=(body(18,17,203,110,8)+r(24,23,191,98,4,2,L)+r(53,29,134,85,3,2,B)+
+  lcd(61,38,118,66)+label(120,33,'GAME &amp; WATCH',6)+label(152,47,'12:00',10)+
+  p('M66 93H174M86 89L112 65L136 89M93 89L112 72L129 89',2)+c(82,56,7)+
+  key(38,88,10)+key(201,88,10)+''.join(pill(193,y,15,5,0) for y in (36,48,60)))
  return S
 
 systems={name:draw(*colors) for name,colors in {
@@ -219,6 +309,9 @@ def icon(i,size,theme):
  elif i==11:s=R(15,18,90,86,6,B,2.6)+R(43,11,34,14,4,L)+C(60,49,14)+P('M33 87Q34 68 60 68Q86 68 87 87Z',L)
  elif i==12:s=P('M45 45V16M75 45V16M60 80V105',b=6)+P('M30 43H90V57Q90 82 60 82Q30 82 30 57Z',B,2.6)+R(24,38,72,10,3,L)+P('M64 52L51 64H61L56 75L71 60H61Z',I,1)
  elif i==13:s=P('M24 104V35L45 14H97V104Z',B,2.6)+R(32,47,57,49,3,L)+''.join(R(x,20,6,19,1,D,1.2) for x in range(47,90,9))+P('M43 59H78M43 70H66M43 81H57')
+ elif i==15:
+  pins=''.join(P(f'M{v} 11V25M{v} 95V109M11 {v}H25M95 {v}H109',b=4) for v in range(36,85,12))
+  s=pins+R(24,24,72,72,7,B,2.6)+R(37,37,46,46,4,L)+C(31,31,2,I)+P('M49 49H71V71H49Z',D)
  else:s=disk
  return raster(svg(s,120,120),(size,size))
 home='Explore Collection History Applications Information Configuration Reboot Shutdown'.split()

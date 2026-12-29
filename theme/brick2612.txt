@@ -1,0 +1,24 @@
+Ink 3.3.1-test.2 | TrimUI Brick 1024 x 768 | muOS 2612 SUPERNOVA only
+
+1. Back up SD1. Shut down the Brick before removing the card. Extract the
+   ZIP on your computer. Choose Sage Ink OR Monochrome Paper.
+2. Move the previous copy of that theme folder and its .muxthm off SD1
+   into your backup. This removes stale Core artwork from the 2606 theme.
+3. Open the chosen folder and merge its MUOS folder into the root of SD1.
+   Keep unrelated files. Replace matching layout INIs and InkV3_1024 art.
+   For example, Monochrome Paper should give you these paths
+   SD1:/MUOS/theme/Monochrome Paper/version.txt
+   SD1:/MUOS/info/catalogue/Folder.ini
+   SD1:/MUOS/info/catalogue/Folder/InkV3_1024/Nintendo Game and Watch.png
+4. REQUIRED on a fresh install or for missing folder images.
+   Separately merge FolderTriggers/MUOS into the root of SD1.
+   Choose SKIP ALL existing files. Never overwrite your Folder/box images
+   with these blank placeholders. Keep your game covers and previews.
+5. Safely eject SD1, boot and select the installed theme. To switch colours,
+   repeat steps 1-3 and 5 for the other theme. They share catalogue paths.
+   To roll back, restore your SD1 backup and reapply the previous theme.
+
+Keep list glyphs enabled. Check Profiles > Power with seven dots, then
+Collection with a long title, cover and preview. Check poster placement
+in Explore and the clock with Wi-Fi, Bluetooth and battery percentage on.
+This pack includes no ROM counter application.

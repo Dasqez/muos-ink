@@ -1,3 +1,7 @@
+- [ ] Check Collection, seven menu positions, fresh-install triggers, poster placement and AM/PM on Brick 2612 with test.2
+- [ ] Confirm installation and status spacing on muOS 2606.0 separately from the 2612 test
+- [x] Review native Explore screenshots from issue #2 and verify both 2612 Brick themes in test.2
+- [x] Verify both unpacked Brick themes and compare all 282 artwork files with the 2606 test pack
 - [ ] Verify menu volume, boot chime and profile switching after a cold boot on the handheld
 - [x] Package Paper WAVs and test the Ink Monitor Sound tab at 640x480 and 720x720
 - [ ] Check empty and populated History on hardware with themes 3.2.0
